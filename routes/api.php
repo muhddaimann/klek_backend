@@ -1,7 +1,7 @@
 <?php
 
-require_once __DIR__ . '/../controllers/UserController.php';
-require_once __DIR__ . '/../controllers/AuthController.php';
+require_once __DIR__ . '/../controllers/userController.php';
+require_once __DIR__ . '/../controllers/authController.php';
 
 $rawUri  = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $method  = $_SERVER['REQUEST_METHOD'];
@@ -48,6 +48,11 @@ if ($uri === '/api/auth/logout' && $method === 'POST') {
 
 if ($uri === '/api/auth/tokens' && $method === 'GET') {
     AuthController::tokens();
+    exit;
+}
+
+if ($uri === '/api/user/nickname' && $method === 'PUT') {
+    UserController::updateNickname();
     exit;
 }
 
